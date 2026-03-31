@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Certificate System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Blockchain Certificate System</h1>
+        
+        <div class="toggles">
+            <label><input type="checkbox" id="toggleSignature" checked> Signature Verification</label>
+            <label><input type="checkbox" id="toggleMining" checked> Enable Mining</label>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('addCert', this)">Add Certificate</button>
+            <button class="tab-btn" onclick="showTab('viewChain', this)">View Blockchain</button>
+            <button class="tab-btn" onclick="showTab('verifyCert', this)">Verify Certificate</button>
+            <button class="tab-btn" onclick="showTab('attackSim', this)">Attack Simulation</button>
+            <button class="tab-btn" onclick="showTab('perfMetrics', this)">Performance</button>
+        </div>
+
+        <div class="card tab-content" id="addCert" style="display: block;">
+            <h2>Add Certificate</h2>
+            <form id="addCertForm">
+                <input type="text" id="studentName" placeholder="Student Name" required>
+                <input type="text" id="course" placeholder="Course" required>
+                <input type="text" id="year" placeholder="Year" required>
+                <button type="submit">Submit Certificate</button>
+            </form>
+            <div id="addResult" class="result"></div>
+        </div>
+
+        <div class="card tab-content" id="viewChain" style="display: none;">
+            <h2>Blockchain Details</h2>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <button id="viewChainBtn" class="action-btn">Load Chain</button>
+                <button id="validateChainBtn" class="action-btn" style="background:#f39c12;">Check Blockchain Validity</button>
+            </div>
+            <div id="chainValidationResult" class="result"></div>
+            <div id="chainCards" class="chain-container"></div>
+        </div>
+
+        <div class="card tab-content" id="verifyCert" style="display: none;">
+            <h2>Verify Certificate</h2>
+            <form id="verifyForm">
+                <input type="text" id="vDisplayId" placeholder="Enter Display ID (e.g., CERT-1A2B3C)" required>
+                <button type="submit">Verify Certificate</button>
+            </form>
+            <div id="verifyResult" class="result"></div>
+            <div id="verifyDetails" class="details-box" style="display: none;"></div>
+        </div>
+
+        <div class="card tab-content" id="attackSim" style="display: none;">
+            <h2>Attack Simulation (Tampering)</h2>
+            <form id="tamperForm">
+                <input type="number" id="tIndex" placeholder="Block Index to Tamper" required min="1">
+                <input type="text" id="tStudentName" placeholder="New Fake Name" required>
+                <button type="submit" class="danger-btn">Tamper Blockchain</button>
+            </form>
+            <div id="tamperResult" class="result"></div>
+            <div style="margin-top: 15px;">
+                <button id="repairChainBtn" class="action-btn" style="background:#8e44ad;">Repair Blockchain</button>
+            </div>
+        </div>
+
+        <div class="card tab-content" id="perfMetrics" style="display: none;">
+            <h2>Performance Metrics</h2>
+            <button id="viewPerfBtn" class="action-btn">Load Metrics</button>
+            <div id="perfData" class="result"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
